@@ -212,7 +212,7 @@ h1 span{color:var(--muted);font-weight:500}
           <button type="button" data-m="60">60 min</button>
           <input type="number" id="tcustom" min="1" max="180" inputmode="numeric" placeholder="Apna min" aria-label="Apne minutes">
         </div>
-        <div class="tctl"><button type="button" class="go" id="tstart">Start</button><button type="button" class="ghost" id="treset">Reset</button></div>
+        <div class="tctl"><button type="button" class="go" id="tstart">Start</button><button type="button" class="ghost" id="treset">Reset</button><button type="button" class="ghost" id="ttick" aria-pressed="true">Tick: On</button></div>
         <p class="note" id="tnote" aria-live="polite"></p>
       </section>
       <section class="card" aria-label="Satisfied aur unsatisfied tasks">
@@ -557,6 +557,28 @@ h1 span{color:var(--muted);font-weight:500}
       if (T.ctx && T.ctx.state === 'suspended') T.ctx.resume();
     } catch (e) {}
   }
+  /* tick-tock sound, one soft click per second while the timer runs */
+  var tickOn = true, tickFlip = false;
+  try { tickOn = localStorage.getItem('yh-tick') !== 'off'; } catch (e) {}
+  function drawTick() {
+    var b = $('#ttick');
+    b.textContent = 'Tick: ' + (tickOn ? 'On' : 'Off');
+    b.setAttribute('aria-pressed', tickOn ? 'true' : 'false');
+  }
+  function tickSound() {
+    if (!tickOn || !T.ctx || T.ctx.state !== 'running') return;
+    try {
+      var o = T.ctx.createOscillator(), g = T.ctx.createGain(), t0 = T.ctx.currentTime;
+      tickFlip = !tickFlip;
+      o.type = 'square';
+      o.frequency.value = tickFlip ? 1500 : 1000;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+      o.connect(g); g.connect(T.ctx.destination);
+      o.start(t0); o.stop(t0 + 0.08);
+    } catch (e) {}
+  }
   function beep() {
     try {
       if (T.ctx) for (var i = 0; i < 3; i++) {
@@ -584,7 +606,7 @@ h1 span{color:var(--muted);font-weight:500}
   function tick() {
     var rem = Math.ceil((T.endAt - Date.now()) / 1000);
     if (rem <= 0) { finish(); return; }
-    if (rem !== T.left) { T.left = rem; $('#tdisp').textContent = fmt(rem); }
+    if (rem !== T.left) { T.left = rem; $('#tdisp').textContent = fmt(rem); tickSound(); }
   }
   function start() {
     if (T.left === T.dur) T.day = todayKey();
@@ -610,6 +632,13 @@ h1 span{color:var(--muted);font-weight:500}
   }
   $('#tstart').addEventListener('click', function () { if (T.running) pause(); else start(); });
   $('#treset').addEventListener('click', resetTimer);
+  $('#ttick').addEventListener('click', function () {
+    tickOn = !tickOn;
+    try { localStorage.setItem('yh-tick', tickOn ? 'on' : 'off'); } catch (e) {}
+    if (tickOn) audioInit();
+    drawTick();
+  });
+  drawTick();
   document.querySelectorAll('#presets button').forEach(function (b) {
     b.addEventListener('click', function () { $('#tcustom').value = ''; setDur(+b.getAttribute('data-m')); });
   });
