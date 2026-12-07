@@ -123,9 +123,15 @@ h1 span{color:var(--muted);font-weight:500}
 .presets button:disabled,.presets input:disabled{opacity:.45;cursor:not-allowed}
 .presets input{width:124px;background:var(--raise);border:1px solid var(--line);border-radius:99px;color:var(--fg);font:400 16px var(--body);padding:7px 14px}
 .presets input::placeholder{color:var(--muted)}
-.tctl{display:flex;gap:8px}
-.tctl .go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;height:46px;padding:0 26px;font-weight:600;flex:1}
+.tctl{display:flex;gap:8px;flex-wrap:wrap}
+.tctl .go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;height:46px;padding:0 26px;font-weight:600;flex:1;min-width:110px}
 .tctl .ghost{height:46px;border-radius:12px;padding:0 18px}
+.fs{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;padding:24px}
+.fs[hidden]{display:none}
+.fsd{font:700 clamp(64px,24vw,280px)/1 var(--display);font-variant-numeric:tabular-nums;text-align:center}
+.fsg{background:var(--accent);color:var(--accent-ink);border:0;border-radius:14px;height:56px;padding:0 48px;font-weight:600;font-size:18px}
+.fsx{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:transparent;border:1px solid var(--line);border-radius:12px;width:48px;height:48px;font-size:26px;line-height:1;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.fsx:hover{color:var(--fg);border-color:var(--muted)}
 .ftot{font-size:12.5px;color:var(--muted)}
 .mood{border-top:1px solid var(--line)}
 .moods{display:flex;gap:8px}
@@ -215,7 +221,7 @@ h1 span{color:var(--muted);font-weight:500}
           <button type="button" data-m="60">60 min</button>
           <input type="number" id="tcustom" min="1" max="180" inputmode="numeric" placeholder="Apna min" aria-label="Apne minutes">
         </div>
-        <div class="tctl"><button type="button" class="go" id="tstart">Start</button><button type="button" class="ghost" id="treset">Reset</button><button type="button" class="ghost" id="ttick" aria-pressed="true">Tick: On</button></div>
+        <div class="tctl"><button type="button" class="go" id="tstart">Start</button><button type="button" class="ghost" id="treset">Reset</button><button type="button" class="ghost" id="ttick" aria-pressed="true">Tick: On</button><button type="button" class="ghost" id="tfull">Full screen</button></div>
         <p class="note" id="tnote" aria-live="polite"></p>
       </section>
       <section class="card" aria-label="Satisfied aur unsatisfied tasks">
@@ -242,6 +248,11 @@ h1 span{color:var(--muted);font-weight:500}
     </div>
     <p class="note" id="bnote" aria-live="polite"></p>
   </section>
+  <div class="fs" id="fs" hidden role="dialog" aria-label="Full screen timer">
+    <button type="button" class="fsx" id="fsx" aria-label="Full screen band karo">&times;</button>
+    <div class="fsd" id="fsd" aria-live="off">30:00</div>
+    <button type="button" class="fsg" id="fsg">Start</button>
+  </div>
   <p class="foot">Aapka data sirf is browser mein save hota hai. Koi account nahi. Backup ke liye upar Export use karo. <b>YOUNG HARSU</b></p>
 </div>
 
@@ -533,8 +544,9 @@ h1 span{color:var(--muted);font-weight:500}
   function drawFocus() { $('#ftot').textContent = 'Focus: ' + cur.focus + ' min'; }
   function drawTimer() {
     var custom = $('#tcustom');
-    $('#tdisp').textContent = fmt(T.left);
-    $('#tstart').textContent = T.running ? 'Pause' : (T.left < T.dur ? 'Resume' : 'Start');
+    $('#tdisp').textContent = fmt(T.left); $('#fsd').textContent = fmt(T.left);
+    var lbl = T.running ? 'Pause' : (T.left < T.dur ? 'Resume' : 'Start');
+    $('#tstart').textContent = lbl; $('#fsg').textContent = lbl;
     document.querySelectorAll('#presets button').forEach(function (b) {
       b.disabled = T.running;
       b.classList.toggle('on', +b.getAttribute('data-m') * 60 === T.dur && !custom.value);
@@ -609,7 +621,7 @@ h1 span{color:var(--muted);font-weight:500}
   function tick() {
     var rem = Math.ceil((T.endAt - Date.now()) / 1000);
     if (rem <= 0) { finish(); return; }
-    if (rem !== T.left) { T.left = rem; $('#tdisp').textContent = fmt(rem); tickSound(); }
+    if (rem !== T.left) { T.left = rem; $('#tdisp').textContent = fmt(rem); $('#fsd').textContent = fmt(rem); tickSound(); }
   }
   function start() {
     if (T.left === T.dur) T.day = todayKey();
@@ -642,6 +654,23 @@ h1 span{color:var(--muted);font-weight:500}
     drawTick();
   });
   drawTick();
+
+  /* full screen timer: native fullscreen where supported, plain overlay otherwise (e.g. iPhone) */
+  function fsOpen() {
+    var el = $('#fs');
+    el.hidden = false; document.body.style.overflow = 'hidden';
+    try { if (el.requestFullscreen) { var p = el.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    drawTimer();
+  }
+  function fsClose() {
+    $('#fs').hidden = true; document.body.style.overflow = '';
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+  }
+  $('#tfull').addEventListener('click', fsOpen);
+  $('#fsx').addEventListener('click', fsClose);
+  $('#fsg').addEventListener('click', function () { if (T.running) pause(); else start(); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && !$('#fs').hidden) fsClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#fs').hidden) fsClose(); });
   document.querySelectorAll('#presets button').forEach(function (b) {
     b.addEventListener('click', function () { $('#tcustom').value = ''; setDur(+b.getAttribute('data-m')); });
   });
