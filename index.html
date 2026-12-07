@@ -99,6 +99,8 @@ h1 span{color:var(--muted);font-weight:500}
 .add textarea::placeholder{color:var(--muted)}
 .add button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:0 18px;font-weight:600;height:46px}
 .note{color:var(--muted);font-size:13px;margin:10px 0 0;min-height:1em}
+.hint{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.hint b{color:var(--accent);letter-spacing:.08em;font-weight:600}
 
 .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;flex-wrap:wrap}
 .srow + .srow{border-top:1px solid var(--line)}
@@ -186,9 +188,10 @@ h1 span{color:var(--muted);font-weight:500}
       <ul id="tasks"></ul>
       <p class="empty" id="empty">Is din ke liye abhi koi task nahi. Neeche likho aur Add dabao.</p>
       <form class="add" id="addform" autocomplete="off">
-        <textarea id="newtask" rows="1" maxlength="500" placeholder="Naya task likho... Enter se nayi line" aria-label="Naya task"></textarea>
+        <textarea id="newtask" rows="1" maxlength="500" placeholder="Naya task likho..." aria-label="Naya task"></textarea>
         <button type="submit">Add</button>
       </form>
+      <p class="hint"><b>NOTE:</b> Enter = box ke andar nayi line &middot; Ctrl + Enter = task Add (phone par Add button dabao)</p>
       <p class="note" id="note" aria-live="polite"></p>
     </section>
 
