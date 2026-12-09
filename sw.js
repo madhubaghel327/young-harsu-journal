@@ -1,4 +1,4 @@
-const VERSION = 'yh-journal-v2';
+const VERSION = 'yh-journal-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -22,10 +22,14 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     // Page: try network first so updates arrive, fall back to the saved copy offline.
-    e.respondWith(
-      fetch(req, { cache: 'no-cache' }).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
-    );
+    const net = fetch(req, { cache: 'no-cache' }).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put('./index.html', copy)); }
+      return res;
+    });
+    // Slow or stuck network: open the saved copy after 3 seconds.
+    const slow = new Promise((resolve) => setTimeout(resolve, 3000)).then(() => caches.match('./index.html')).then((hit) => hit || net);
+    e.respondWith(Promise.race([net, slow]).catch(() => caches.match('./index.html')));
+    e.waitUntil(net.catch(() => {}));
     return;
   }
   // Everything else: saved copy first, refresh it in the background.
