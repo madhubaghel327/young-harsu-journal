@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Young Harsu Workspace</title>
-<meta name="description" content="Young Harsu Workspace: daily journal with tasks, streak and focus timer, plus Creator Studio for video ideas, thumbnails and scripts. Free, works offline, no login.">
+<meta name="description" content="Young Harsu Workspace: free daily journal, tasks, streak and focus timer, plus Creator Studio for video ideas, thumbnails and scripts. Works offline.">
 <meta name="theme-color" content="#0A1020">
 <script>
 var YH_CHECK_D="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1306' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E\")", YH_CHECK_L="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E\")";
@@ -36,7 +36,7 @@ return t.id;}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="YH Workspace">
 <meta property="og:title" content="Young Harsu Workspace">
-<meta property="og:description" content="Young Harsu Workspace: journal, streak, focus timer and Creator Studio for video ideas, thumbnails and scripts. Free and works offline.">
+<meta property="og:description" content="Young Harsu Workspace is a free, all-in-one digital workspace. No sign-up needed. Plan your day, track tasks and streaks, journal your thoughts, stay focused with a timer, and use Creator Studio for video ideas, thumbnails, scripts and a teleprompter. Works offline and installs on your device.">
 <meta property="og:image" content="icon-512.png">
 <meta property="og:type" content="website">
 
@@ -327,10 +327,10 @@ h1 span{color:var(--muted);font-weight:500}
 
   <section class="card" aria-label="Backup">
     <div class="ch"><h2 class="ct">Backup</h2></div>
-    <p class="bhelp">Apni journal ki file save karo. Device badalne par isse wapas la sakte ho.</p>
+    <p class="bhelp">Apni journal ki backup file save karo. Device badalne par Import backup se wapas la sakte ho.</p>
     <div class="bk">
-      <button type="button" class="ghost" id="bexport">Journal save karo</button>
-      <label class="ghost" for="bimport" role="button" tabindex="0" id="bimportl">Journal wapas lao</label>
+      <button type="button" class="ghost" id="bexport">Export backup</button>
+      <label class="ghost" for="bimport" role="button" tabindex="0" id="bimportl">Import backup</label>
       <input type="file" id="bimport" accept=".json,application/json">
     </div>
     <p class="note" id="bnote" aria-live="polite"></p>
@@ -367,12 +367,12 @@ h1 span{color:var(--muted);font-weight:500}
       </div>
     </div>
     <p class="note" id="cnote" aria-live="polite"></p>
-    <section class="card" aria-label="Creator backup">
-      <div class="ch"><h2 class="ct">Creator backup</h2></div>
-      <p class="bhelp">Apne ideas, thumbnail plans aur scripts ki file save karo. Device badalne par isse wapas la sakte ho.</p>
+    <section class="card" aria-label="Backup">
+      <div class="ch"><h2 class="ct">Backup</h2></div>
+      <p class="bhelp">Apne ideas, thumbnail plans aur scripts ki backup file save karo. Device badalne par Import backup se wapas la sakte ho.</p>
       <div class="bk">
-        <button type="button" class="ghost" id="cexport">Ideas save karo</button>
-        <label class="ghost" for="cimport" role="button" tabindex="0" id="cimportl">Ideas wapas lao</label>
+        <button type="button" class="ghost" id="cexport">Export backup</button>
+        <label class="ghost" for="cimport" role="button" tabindex="0" id="cimportl">Import backup</label>
         <input type="file" id="cimport" accept=".json,application/json">
       </div>
       <p class="note" id="cbnote" aria-live="polite"></p>
