@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Young Harsu Journal</title>
+<title>Young Harsu Workspace</title>
 <meta name="description" content="Daily task journal with progress bar, star score, focus timer and journal. Free, works offline, no login.">
 <meta name="theme-color" content="#0A0A0B">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,8 +11,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="YH Journal">
-<meta property="og:title" content="Young Harsu Journal">
+<meta name="apple-mobile-web-app-title" content="YH Workspace">
+<meta property="og:title" content="Young Harsu Workspace">
 <meta property="og:description" content="Daily task journal with progress bar, focus timer and journal. Free and works offline.">
 <meta property="og:image" content="icon-512.png">
 <meta property="og:type" content="website">
@@ -66,6 +66,31 @@ h1 span{color:var(--muted);font-weight:500}
 .strip .m{width:60%;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .strip .m i{display:block;height:100%;background:var(--accent)}
 
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.tabs button{background:transparent;border:0;border-radius:10px;height:42px;color:var(--muted);font-weight:600}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.ws{display:flex;flex-direction:column;gap:20px;min-width:0}
+.ws[hidden]{display:none}
+.streak{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.snum{font:700 28px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.sbest{color:var(--muted);font-size:13px;text-align:right}
+.shead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tag[hidden]{display:none}
+.cin{width:100%;background:var(--raise);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:500 16px/1.4 var(--body);padding:11px 14px}
+.cbtn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:600}
+.ilist{display:flex;flex-direction:column;gap:8px}
+.ilist button{background:var(--raise);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.ilist span:first-child{overflow-wrap:anywhere;min-width:0}
+.st{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:3px 10px;flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.panes{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:880px){.panes.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.panes [hidden],#cedit[hidden],#chome[hidden],#timg[hidden],#timgdel[hidden]{display:none}
+#timg{max-width:100%;border-radius:12px;display:block;margin:12px 0}
+.panes .box{min-height:180px}
+.panes #iscript{min-height:55vh}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .ct{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
@@ -165,6 +190,21 @@ h1 span{color:var(--muted);font-weight:500}
     <div class="sync" id="sync" data-s="device" aria-live="polite"><b></b><span id="synctext">Saved on this device</span></div>
   </div>
 
+  <div class="tabs" role="group" aria-label="Workspace">
+    <button type="button" data-ws="journal" aria-pressed="true">Journal</button>
+    <button type="button" data-ws="creator" aria-pressed="false">Creator Studio</button>
+  </div>
+
+  <div class="ws" id="ws-journal">
+  <section class="card" aria-label="Streak">
+    <div class="shead"><h2 class="ct">Streak</h2><span class="tag" id="snew" hidden>NEW</span></div>
+    <div class="streak">
+      <div class="snum">&#128293; <span id="scur">0 din</span></div>
+      <div class="sbest">Best: <span id="sbest">0 din</span></div>
+    </div>
+    <p class="note" id="smsg"></p>
+  </section>
+
   <div class="datebar">
     <div>
       <div class="dlabel"><span id="wd">Sunday</span><span class="tag" id="rel" hidden>Today</span></div>
@@ -235,12 +275,12 @@ h1 span{color:var(--muted);font-weight:500}
 
   <section class="card" aria-label="Journal">
         <div class="ch"><h2 class="ct" id="jt">Journal</h2></div>
-        <textarea class="journal" id="journal" placeholder="Aaj kaisa raha? Jo mann mein hai yahan likh do..." aria-label="Journal"></textarea>
+        <textarea class="journal" id="journal" placeholder="Meri diary: aaj kya hua, kaisa laga, jo mann mein hai likh do..." aria-label="Journal"></textarea>
       </section>
 
   <section class="card" aria-label="Backup">
     <div class="ch"><h2 class="ct">Backup</h2></div>
-    <p class="bhelp">Poora data (saare din) ek file mein save karo. Import karne par file ka data abhi ke data ke saath judta hai, kuch mitta nahi.</p>
+    <p class="bhelp">Journal ka poora data (saare din) ek file mein save karo. Import karne par file ka data abhi ke data ke saath judta hai, kuch mitta nahi.</p>
     <div class="bk">
       <button type="button" class="ghost" id="bexport">Export backup</button>
       <label class="ghost" for="bimport" role="button" tabindex="0" id="bimportl">Import backup (merge)</label>
@@ -248,6 +288,50 @@ h1 span{color:var(--muted);font-weight:500}
     </div>
     <p class="note" id="bnote" aria-live="polite"></p>
   </section>
+  </div>
+
+  <div class="ws" id="ws-creator" hidden>
+    <div class="ws" id="chome">
+      <section class="card" aria-label="Video ideas">
+        <div class="ch"><h2 class="ct">Video ideas</h2><button type="button" class="cbtn" id="inew">+ New idea</button></div>
+        <div class="chips" id="ifilter"></div>
+        <p class="note" id="icount"></p>
+        <div class="ilist" id="ilist"></div>
+      </section>
+    </div>
+    <div class="ws" id="cedit" hidden>
+      <div class="ch"><button type="button" class="ghost" id="iback">&#8249; Saare ideas</button><button type="button" class="ghost" id="idel">Delete idea</button></div>
+      <input class="cin" id="ititle" maxlength="200" placeholder="Video ka title" aria-label="Video ka title">
+      <h2 class="ct">Status</h2>
+      <div class="chips" id="istatus" role="group" aria-label="Status"></div>
+      <h2 class="ct">Kholo</h2>
+      <div class="chips" id="iview" role="group" aria-label="View"></div>
+      <div class="panes" id="panes">
+        <section class="card" id="p-idea"><div class="ch"><h2 class="ct">Idea</h2></div>
+          <textarea class="box" id="inotes" placeholder="Video kis baare me hai, hook, main points..." aria-label="Idea"></textarea></section>
+        <section class="card" id="p-thumb"><div class="ch"><h2 class="ct">Thumbnail plan</h2></div>
+          <input class="cin" id="ttext" maxlength="200" placeholder="Thumbnail par kya likhna hai" aria-label="Thumbnail text">
+          <img id="timg" alt="Reference photo" hidden>
+          <div class="chips" style="margin:12px 0"><button type="button" id="timgadd">Reference photo lagao</button><button type="button" id="timgdel" hidden>Photo hatao</button></div>
+          <input type="file" id="timgfile" accept="image/*" hidden>
+          <textarea class="box" id="tnotes" placeholder="Layout, colour, expression, background..." aria-label="Thumbnail notes"></textarea></section>
+        <section class="card" id="p-script"><div class="ch"><h2 class="ct">Script</h2><span class="ftot" id="wcount"></span></div>
+          <textarea class="box" id="iscript" placeholder="Hook, Story, Problem, Experience, Realization, Conclusion..." aria-label="Script"></textarea></section>
+      </div>
+    </div>
+    <p class="note" id="cnote" aria-live="polite"></p>
+    <section class="card" aria-label="Creator backup">
+      <div class="ch"><h2 class="ct">Creator backup</h2></div>
+      <p class="bhelp">Sirf Creator Studio ke ideas, thumbnail plans aur scripts. Import karne par data judta hai, kuch mitta nahi.</p>
+      <div class="bk">
+        <button type="button" class="ghost" id="cexport">Export ideas</button>
+        <label class="ghost" for="cimport" role="button" tabindex="0" id="cimportl">Import ideas (merge)</label>
+        <input type="file" id="cimport" accept=".json,application/json">
+      </div>
+      <p class="note" id="cbnote" aria-live="polite"></p>
+    </section>
+  </div>
+
   <div class="fs" id="fs" hidden role="dialog" aria-label="Full screen timer">
     <button type="button" class="fsx" id="fsx" aria-label="Full screen band karo">&times;</button>
     <div class="fsd" id="fsd" aria-live="off">30:00</div>
@@ -367,6 +451,7 @@ h1 span{color:var(--muted);font-weight:500}
   /* ---------- rendering ---------- */
   var DAYL = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   function drawStrip() {
+    drawStreak();
     var el = $('#strip');
     var dow = (parseKey(viewKey).getDay() + 6) % 7;
     var start = addDays(viewKey, -dow), tk = todayKey();
@@ -388,6 +473,41 @@ h1 span{color:var(--muted);font-weight:500}
       })(addDays(start, i), i);
     }
   }
+
+  /* ---------- streak: a day counts with a done task, focus time or a journal entry ---------- */
+  function drawStreak() {
+    var tk = todayKey(), days = collectAll(), on = {};
+    Object.keys(days).forEach(function (k) {
+      var d = days[k];
+      if (k <= tk && (d.focus > 0 || d.journal.trim() || d.tasks.some(function (t) { return t.d; }))) on[k] = 1;
+    });
+    var best = 0;
+    Object.keys(on).forEach(function (k) {
+      if (on[addDays(k, -1)]) return;
+      var n = 0; while (on[addDays(k, n)]) n++;
+      if (n > best) best = n;
+    });
+    var c = 0, k = on[tk] ? tk : addDays(tk, -1);
+    while (on[k]) { c++; k = addDays(k, -1); }
+    $('#scur').textContent = c + ' din';
+    $('#sbest').textContent = best + ' din';
+    $('#smsg').textContent = on[tk] ? 'Aaj ka din gin liya gaya.' : 'Aaj ek task, focus session ya diary entry karo.';
+  }
+  (function () {
+    var first = Date.now();
+    try { first = +localStorage.getItem('yh-new-streak') || first; localStorage.setItem('yh-new-streak', String(first)); } catch (e) {}
+    $('#snew').hidden = Date.now() - first >= 7 * 86400000;
+  })();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) drawStreak(); });
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var w = b.getAttribute('data-ws');
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('#ws-journal').hidden = w !== 'journal';
+      $('#ws-creator').hidden = w !== 'creator';
+      if (w === 'journal') document.querySelectorAll('.ttext').forEach(fit);
+    });
+  });
 
   function drawDate() {
     var d = parseKey(viewKey), tk = todayKey();
@@ -686,6 +806,147 @@ h1 span{color:var(--muted);font-weight:500}
   var bTimer = null;
   function bnote(msg) { var n = $('#bnote'); n.textContent = msg; clearTimeout(bTimer); bTimer = setTimeout(function () { n.textContent = ''; }, 9000); }
   var DAYRE = /^\d{4}-\d{2}-\d{2}$/;
+
+  /* ---------- creator studio ---------- */
+  var IK = 'yh-ideas', STATS = ['Idea', 'Script', 'Done'], VIEWS = [['idea', 'Idea'], ['thumb', 'Thumbnail'], ['split', 'Split'], ['script', 'Script']];
+  function normIdea(x) {
+    x = x || {};
+    var str = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+    return {
+      id: str(x.id, 40) || nid(), title: str(x.title, 200), status: STATS.indexOf(x.status) > -1 ? x.status : 'Idea',
+      notes: str(x.notes, 20000), ttext: str(x.ttext, 200), tnotes: str(x.tnotes, 5000), script: str(x.script, 200000),
+      img: typeof x.img === 'string' && x.img.indexOf('data:image/') === 0 ? x.img : '', updated: str(x.updated, 40)
+    };
+  }
+  function loadIdeas() { try { var a = JSON.parse(localStorage.getItem(IK) || '[]'); return Array.isArray(a) ? a.map(normIdea) : []; } catch (e) { return []; } }
+  var ideas = loadIdeas(), idea = null, view = 'idea', filter = 'Sab';
+  function cnote(m) { $('#cnote').textContent = m; }
+  function saveIdeas() {
+    try { localStorage.setItem(IK, JSON.stringify(ideas)); cnote(''); return true; }
+    catch (e) { cnote('Save nahi hua: storage bhar gaya hai. Export backup lo aur kuch reference photos hatao.'); return false; }
+  }
+  function edited() { idea.updated = new Date().toISOString(); saveIdeas(); }
+  function chips(sel, list, active, pick) {
+    var el = $(sel); el.textContent = '';
+    list.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1];
+      b.setAttribute('aria-pressed', c[0] === active ? 'true' : 'false');
+      b.addEventListener('click', function () { pick(c[0]); });
+      el.appendChild(b);
+    });
+  }
+  function drawHome() {
+    idea = null; $('#chome').hidden = false; $('#cedit').hidden = true;
+    chips('#ifilter', ['Sab'].concat(STATS).map(function (x) { return [x, x]; }), filter, function (f) { filter = f; drawHome(); });
+    var shown = ideas.filter(function (i) { return filter === 'Sab' || i.status === filter; })
+      .sort(function (a, b) { return b.updated.localeCompare(a.updated); });
+    var el = $('#ilist'); el.textContent = '';
+    $('#icount').textContent = shown.length ? shown.length + ' idea' : 'Yahan abhi koi idea nahi.';
+    shown.forEach(function (i) {
+      var b = document.createElement('button'); b.type = 'button';
+      var t = document.createElement('span'); t.textContent = i.title || 'Bina title wala idea';
+      var st = document.createElement('span'); st.className = 'st'; st.textContent = i.status;
+      b.appendChild(t); b.appendChild(st);
+      b.addEventListener('click', function () { openIdea(i); });
+      el.appendChild(b);
+    });
+  }
+  function drawStatus() { chips('#istatus', STATS.map(function (x) { return [x, x]; }), idea.status, function (v) { idea.status = v; edited(); drawStatus(); }); }
+  function drawView() {
+    chips('#iview', VIEWS, view, function (v) { view = v; drawView(); });
+    $('#p-idea').hidden = !(view === 'idea' || view === 'split');
+    $('#p-thumb').hidden = !(view === 'thumb' || view === 'split');
+    $('#p-script').hidden = view !== 'script';
+    $('#panes').classList.toggle('split', view === 'split');
+  }
+  function drawImg() {
+    var im = $('#timg');
+    if (idea.img) im.src = idea.img; else im.removeAttribute('src');
+    im.hidden = !idea.img; $('#timgdel').hidden = !idea.img;
+  }
+  function drawWords() {
+    var n = (idea.script.trim().match(/\S+/g) || []).length;
+    $('#wcount').textContent = n + ' words · lagbhag ' + Math.ceil(n / 130) + ' min';
+  }
+  var FIELDS = [['#ititle', 'title'], ['#inotes', 'notes'], ['#ttext', 'ttext'], ['#tnotes', 'tnotes'], ['#iscript', 'script']];
+  function openIdea(i) {
+    idea = i; view = 'idea'; $('#chome').hidden = true; $('#cedit').hidden = false;
+    FIELDS.forEach(function (f) { $(f[0]).value = i[f[1]]; });
+    drawStatus(); drawView(); drawImg(); drawWords(); window.scrollTo(0, 0);
+  }
+  FIELDS.forEach(function (f) {
+    $(f[0]).addEventListener('input', function (e) { if (!idea) return; idea[f[1]] = e.target.value; edited(); if (f[1] === 'script') drawWords(); });
+  });
+  $('#inew').addEventListener('click', function () { var i = normIdea({ updated: new Date().toISOString() }); ideas.push(i); saveIdeas(); openIdea(i); });
+  $('#iback').addEventListener('click', drawHome);
+  $('#idel').addEventListener('click', function () {
+    if (!confirm('Ye idea, thumbnail plan aur script delete ho jayenge. Pakka?')) return;
+    ideas = ideas.filter(function (i) { return i !== idea; }); saveIdeas(); drawHome();
+  });
+  $('#timgadd').addEventListener('click', function () { $('#timgfile').click(); });
+  $('#timgdel').addEventListener('click', function () { idea.img = ''; edited(); drawImg(); });
+  $('#timgfile').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0], target = idea;
+    e.target.value = '';
+    if (!f || !target) return;
+    var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, 640 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      var old = target.img;
+      target.img = c.toDataURL('image/jpeg', 0.75); target.updated = new Date().toISOString();
+      if (!saveIdeas()) target.img = old;
+      if (idea === target) drawImg();
+      URL.revokeObjectURL(url);
+    };
+    im.onerror = function () { cnote('Ye photo nahi khul paayi.'); URL.revokeObjectURL(url); };
+    im.src = url;
+  });
+  /* merge by id: newer version wins, a different older version is kept as a copy */
+  function mergeIdeas(list) {
+    var added = 0;
+    var sig = function (i) { return JSON.stringify([i.title.replace(/ \(purani copy\)$/, ''), i.notes, i.ttext, i.tnotes, i.script, i.img]); };
+    (Array.isArray(list) ? list : []).forEach(function (raw) {
+      var inc = normIdea(raw), at = -1;
+      ideas.forEach(function (i, n) { if (i.id === inc.id) at = n; });
+      if (at < 0) { ideas.push(inc); added++; return; }
+      var loc = ideas[at];
+      if (ideas.some(function (i) { return sig(i) === sig(inc); })) return;
+      var older = inc;
+      if (inc.updated > loc.updated) { ideas[at] = inc; older = loc; }
+      older = normIdea(older); older.id = nid(); older.title = (older.title + ' (purani copy)').slice(0, 200);
+      ideas.push(older); added++;
+    });
+    return added;
+  }
+  function cbnote(m) { $('#cbnote').textContent = m; }
+  $('#cexport').addEventListener('click', function () {
+    if (!ideas.length) { cbnote('Abhi export karne ke liye koi idea nahi hai.'); return; }
+    var url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'young-harsu-creator', version: 1, ideas: ideas }, null, 1)], { type: 'application/json' }));
+    var a = document.createElement('a'); a.href = url; a.download = 'young-harsu-creator-backup-' + todayKey() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    cbnote('Backup ban gaya: ' + ideas.length + ' idea. File Downloads mein hogi.');
+  });
+  $('#cimportl').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#cimport').click(); } });
+  $('#cimport').addEventListener('change', function (e) {
+    var input = e.target, f = input.files && input.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var data = null;
+      try { data = JSON.parse(rd.result); } catch (err) {}
+      input.value = '';
+      if (!data || data.app !== 'young-harsu-creator' || !Array.isArray(data.ideas)) { cbnote('Ye Creator Studio ki backup file nahi hai.'); return; }
+      var old = ideas.slice(), n = mergeIdeas(data.ideas);
+      if (!saveIdeas()) { ideas = old; cbnote('Import nahi hua: storage bhar gaya hai.'); }
+      else cbnote(n ? n + ' idea jude.' : 'Kuch naya nahi mila.');
+      drawHome();
+    };
+    rd.readAsText(f);
+  });
+  drawHome();
 
   function collectAll() {
     var days = {};
