@@ -1,7 +1,7 @@
 {
   "name": "Young Harsu Workspace",
   "short_name": "YH Workspace",
-  "description": "Daily tasks, progress, focus timer and journal. Works offline.",
+  "description": "Journal, streak, focus timer and Creator Studio for video ideas, thumbnails and scripts. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
