@@ -1,6 +1,6 @@
 {
-  "name": "Young Harsu Journal",
-  "short_name": "YH Journal",
+  "name": "Young Harsu Workspace",
+  "short_name": "YH Workspace",
   "description": "Daily tasks, progress, focus timer and journal. Works offline.",
   "start_url": "./",
   "scope": "./",
