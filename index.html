@@ -219,6 +219,55 @@ h1 span{color:var(--muted);font-weight:500}
 .bhelp{color:var(--muted);font-size:13px;margin:0 0 12px}
 .foot{color:var(--muted);font-size:12.5px;text-align:center;margin:8px 0 0}
 .foot b{font-family:var(--display);letter-spacing:.14em;color:var(--fg);font-weight:700;font-size:11px}
+.hform{display:flex;flex-direction:column;gap:12px;background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.hform[hidden]{display:none}
+.hform .cin{background:var(--surface)}
+.hlab{color:var(--muted);font-size:12.5px;display:block;margin-bottom:6px}
+.hform .chips button{background:var(--surface)}
+.hform .chips button[aria-pressed="true"]{background:var(--accent)}
+.hact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hact .cbtn{min-height:44px}
+.hact .ghost{height:44px;border-radius:12px;padding:0 16px}
+.hlist{list-style:none;margin:0;padding:0}
+.hrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.hrow:last-child{border-bottom:0}
+.htick{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--muted);background:transparent;display:block;padding:0}
+.htick[aria-pressed="true"]{background:var(--accent) var(--check) center/20px no-repeat;border-color:var(--accent)}
+.htick:disabled{opacity:.35;cursor:not-allowed}
+.hname{overflow-wrap:anywhere;min-width:0;font-weight:500}
+.hrow.done .hname,.hrow.off .hname{color:var(--muted)}
+.hmeta{color:var(--muted);font-size:12.5px;display:block;margin-top:2px;font-weight:400}
+.hrow .ghost{height:36px}
+.rfs{position:fixed;inset:0;z-index:55;background-color:var(--bg);background-image:var(--bgimg,none);background-size:var(--bgsize,auto);overflow-y:auto;overscroll-behavior:contain;padding:0 max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px))}
+.rfs[hidden]{display:none}
+.rwrap{max-width:760px;margin:0 auto}
+.rhead{position:sticky;top:0;z-index:2;background-color:var(--bg);display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top,0px)) 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.rhead .ghost{height:40px;border-radius:12px;padding:0 14px;font-size:14px}
+.rtitle{font:700 20px/1.1 var(--display);margin:0}
+.rhead .ftot{margin-left:auto}
+.rform{display:flex;gap:8px}
+.rform .cin{flex:1;min-width:0}
+.rform .cbtn{flex:none}
+#rsearch{margin:12px 0 10px}
+#rtags{margin-bottom:6px}
+#rtags:empty{display:none}
+.rlist{display:flex;flex-direction:column}
+.ritem{display:grid;grid-template-columns:10px minmax(0,1fr);gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.rdot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:block;margin-top:9px}
+.ritem.pin .rdot{background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.rmain{min-width:0;display:flex;flex-direction:column;gap:6px}
+.rtext{display:block;width:100%;background:transparent;border:0;padding:0;margin:0;color:var(--fg);font:400 16px/1.55 var(--body);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.rmeta{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:center}
+.rpinlab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rtag{background:transparent;border:0;padding:0;font-size:13px;color:var(--accent)}
+.ract{display:none;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ritem.open .ract,.ritem.editing .ract{display:flex}
+.ract .ghost{height:36px}
+.ract .prom{border-color:var(--accent);color:var(--accent)}
+.ritem .box{min-height:90px}
+#rmore{margin-top:14px;height:40px;border-radius:12px;padding:0 18px}
+#rmore[hidden]{display:none}
+.ws > .chips{margin:0}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}}
 </style>
 </head>
@@ -233,7 +282,7 @@ h1 span{color:var(--muted);font-weight:500}
   </div>
 
   <section class="card" id="themebox" hidden aria-label="Theme">
-    <div class="ch"><h2 class="ct">Theme chuno</h2></div>
+    <div class="ch"><h2 class="ct">Choose a theme</h2></div>
     <div class="tgrid" id="tgrid"></div>
   </section>
 
@@ -246,8 +295,8 @@ h1 span{color:var(--muted);font-weight:500}
   <section class="card" aria-label="Streak">
     <div class="shead"><h2 class="ct">Streak</h2><span class="tag" id="snew" hidden>NEW</span></div>
     <div class="streak">
-      <div class="snum">&#128293; <span id="scur">0 din</span></div>
-      <div class="sbest">Best: <span id="sbest">0 din</span></div>
+      <div class="snum">&#128293; <span id="scur">0 days</span></div>
+      <div class="sbest">Best: <span id="sbest">0 days</span></div>
     </div>
     <p class="note" id="smsg"></p>
   </section>
@@ -258,17 +307,17 @@ h1 span{color:var(--muted);font-weight:500}
       <h1 id="dt">6 December <span>2026</span></h1>
     </div>
     <div class="nav">
-      <button type="button" id="prev" aria-label="Pichla din">&#8249;</button>
-      <button type="button" id="next" aria-label="Agla din">&#8250;</button>
-      <button type="button" id="today">Aaj</button>
+      <button type="button" id="prev" aria-label="Previous day">&#8249;</button>
+      <button type="button" id="next" aria-label="Next day">&#8250;</button>
+      <button type="button" id="today">Today</button>
     </div>
   </div>
 
-  <div class="strip" id="strip" aria-label="Is hafte ke din"></div>
+  <div class="strip" id="strip" aria-label="This week"></div>
 
   <section class="card prog" id="prog" aria-label="Progress">
     <div class="pct" id="pct">0%</div>
-    <div class="pmeta"><strong id="count">No tasks yet</strong><span id="pmsg">Kal ke tasks yahan add karo.</span></div>
+    <div class="pmeta"><strong id="count">No tasks yet</strong><span id="pmsg">Add your first task below.</span></div>
     <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
   </section>
 
@@ -276,15 +325,15 @@ h1 span{color:var(--muted);font-weight:500}
     <section class="card" aria-label="Tasks">
       <div class="ch">
         <h2 class="ct">Tasks</h2>
-        <button type="button" class="ghost" id="carry">Pichle din ke baaki tasks laao</button>
+        <button type="button" class="ghost" id="carry">Bring back previous day's pending tasks</button>
       </div>
       <ul id="tasks"></ul>
-      <p class="empty" id="empty">Is din ke liye abhi koi task nahi. Neeche likho aur Add dabao.</p>
+      <p class="empty" id="empty">No tasks for this day yet. Write one below and tap Add.</p>
       <form class="add" id="addform" autocomplete="off">
-        <textarea id="newtask" rows="1" maxlength="500" placeholder="Naya task likho..." aria-label="Naya task"></textarea>
+        <textarea id="newtask" rows="1" maxlength="500" placeholder="Write a new task..." aria-label="New task"></textarea>
         <button type="submit">Add</button>
       </form>
-      <p class="hint"><b>NOTE:</b> Enter = box ke andar nayi line &middot; Ctrl + Enter = task Add (phone par Add button dabao)</p>
+      <p class="hint"><b>TIP:</b> Press Enter for a new line, or Ctrl + Enter to add the task. On a phone, tap the Add button.</p>
       <p class="note" id="note" aria-live="polite"></p>
     </section>
 
@@ -292,10 +341,26 @@ h1 span{color:var(--muted);font-weight:500}
       <section class="card" aria-label="Day score">
         <div class="ch"><h2 class="ct">Day score</h2></div>
         <div id="scores"></div>
-        <div class="srow mood"><label>Mood</label><div class="moods" id="moods"><button type="button" data-m="good">Achha</button><button type="button" data-m="bad">Bura</button></div></div>
+        <div class="srow mood"><label>Mood</label><div class="moods" id="moods"><button type="button" data-m="good">Good</button><button type="button" data-m="bad">Bad</button></div></div>
       </section>
     </div>
   </div>
+
+  <section class="card" id="habits" aria-label="Habits">
+    <div class="ch">
+      <div class="shead" style="margin:0"><h2 class="ct">Habits</h2><span class="tag" id="hnew" hidden>NEW</span><span class="ftot" id="hsum"></span></div>
+      <button type="button" class="cbtn" id="hadd">+ New habit</button>
+    </div>
+    <form class="hform" id="hform" hidden autocomplete="off">
+      <div><label class="hlab" for="hname">Habit name</label>
+        <input class="cin" id="hname" maxlength="80" placeholder="e.g. Drink water, Read, Walk"></div>
+      <div><span class="hlab">Repeat on</span><div class="chips" id="hdays" role="group" aria-label="Choose days"></div></div>
+      <div class="hact"><button type="submit" class="cbtn">Save</button><button type="button" class="ghost" id="hcancel">Cancel</button><button type="button" class="ghost" id="hdel" hidden>Delete habit</button></div>
+    </form>
+    <ul class="hlist" id="hlist"></ul>
+    <p class="empty" id="hempty" hidden>No habits yet. Tap + New habit to create your first one, like Walk or Reading. You choose the name and the days.</p>
+    <p class="note" id="hnote" aria-live="polite"></p>
+  </section>
 
   <div class="row2">
       <section class="card" aria-label="Focus timer">
@@ -306,28 +371,28 @@ h1 span{color:var(--muted);font-weight:500}
           <button type="button" data-m="30">30 min</button>
           <button type="button" data-m="45">45 min</button>
           <button type="button" data-m="60">60 min</button>
-          <input type="number" id="tcustom" min="1" max="180" inputmode="numeric" placeholder="Apna min" aria-label="Apne minutes">
+          <input type="number" id="tcustom" min="1" max="180" inputmode="numeric" placeholder="Minutes" aria-label="Custom minutes">
         </div>
         <div class="tctl"><button type="button" class="go" id="tstart">Start</button><button type="button" class="ghost" id="treset">Reset</button><button type="button" class="ghost" id="ttick" aria-pressed="true">Tick: On</button><button type="button" class="ghost" id="tfull">Full screen</button></div>
         <p class="note" id="tnote" aria-live="polite"></p>
       </section>
-      <section class="card" aria-label="Satisfied aur unsatisfied tasks">
-        <div class="ch"><h2 class="ct">Din ka hisaab</h2></div>
-        <label class="bl sat" for="sat"><i></i>Satisfied task</label>
-        <textarea class="box" id="sat" maxlength="2000" placeholder="Aaj kaunsa kaam achha laga ya jisse khushi mili?"></textarea>
-        <label class="bl uns" for="unsat"><i></i>Unsatisfied task</label>
-        <textarea class="box" id="unsat" maxlength="2000" placeholder="Kaunsa kaam adhoora ya sahi nahi hua?"></textarea>
+      <section class="card" aria-label="Daily review">
+        <div class="ch"><h2 class="ct">Daily review</h2></div>
+        <label class="bl sat" for="sat"><i></i>What went well</label>
+        <textarea class="box" id="sat" maxlength="2000" placeholder="What did you do well today? Write what you feel proud of."></textarea>
+        <label class="bl uns" for="unsat"><i></i>What I shouldn't have done</label>
+        <textarea class="box" id="unsat" maxlength="2000" placeholder="What did you do today that you wish you had not? What will you do differently tomorrow?"></textarea>
       </section>
   </div>
 
   <section class="card" aria-label="Journal">
         <div class="ch"><h2 class="ct" id="jt">Journal</h2></div>
-        <textarea class="journal" id="journal" placeholder="Meri diary: aaj kya hua, kaisa laga, jo mann mein hai likh do..." aria-label="Journal"></textarea>
+        <textarea class="journal" id="journal" placeholder="Write about your day: what happened, how it felt, anything on your mind..." aria-label="Journal"></textarea>
       </section>
 
   <section class="card" aria-label="Backup">
     <div class="ch"><h2 class="ct">Backup</h2></div>
-    <p class="bhelp">Apni journal ki backup file save karo. Device badalne par Import backup se wapas la sakte ho.</p>
+    <p class="bhelp">Download a backup file of your tasks, journal and habits. On a new device, tap Import backup to restore everything.</p>
     <div class="bk">
       <button type="button" class="ghost" id="bexport">Export backup</button>
       <label class="ghost" for="bimport" role="button" tabindex="0" id="bimportl">Import backup</label>
@@ -339,27 +404,47 @@ h1 span{color:var(--muted);font-weight:500}
 
   <div class="ws" id="ws-creator" hidden>
     <div class="ws" id="chome">
-      <section class="card" aria-label="Video ideas">
+      <div class="chips" id="csub" role="group" aria-label="Video ideas and Rough ideas"></div>
+      <section class="card" id="c-ideas" aria-label="Video ideas">
         <div class="ch"><h2 class="ct">Video ideas</h2><button type="button" class="cbtn" id="inew">+ New idea</button></div>
                 <p class="note" id="icount"></p>
         <div class="ilist" id="ilist"></div>
       </section>
+      <div class="rfs" id="c-rough" role="dialog" aria-modal="true" aria-label="Rough ideas" hidden>
+        <div class="rwrap">
+          <div class="rhead">
+            <button type="button" class="ghost" id="rback">&#8249; Back</button>
+            <h2 class="rtitle">Rough ideas</h2><span class="tag" id="rnew" hidden>NEW</span>
+            <span class="ftot" id="rcount"></span>
+          </div>
+          <form class="rform" id="rform" autocomplete="off">
+            <input class="cin" id="rin" maxlength="2000" placeholder="Write a quick idea and press Enter" aria-label="New rough idea">
+            <button type="submit" class="cbtn">Add</button>
+          </form>
+          <p class="hint">Tip: add a tag like <b>#storytime</b> to an idea. Tap a tag later to filter your list.</p>
+          <input class="cin" id="rsearch" type="search" placeholder="Search ideas or #tags" aria-label="Search rough ideas">
+          <div class="chips" id="rtags" role="group" aria-label="Tags"></div>
+          <div class="rlist" id="rlist"></div>
+          <button type="button" class="ghost" id="rmore" hidden>Show more</button>
+          <p class="note" id="rnote" aria-live="polite"></p>
+        </div>
+      </div>
     </div>
     <div class="ws" id="cedit" hidden>
-      <div class="ch"><button type="button" class="ghost" id="iback">&#8249; Saare ideas</button><button type="button" class="ghost" id="idel">Delete idea</button></div>
-      <h2 class="ct">Kholo</h2>
+      <div class="ch"><button type="button" class="ghost" id="iback">&#8249; All ideas</button><button type="button" class="ghost" id="idel">Delete idea</button></div>
+      <h2 class="ct">Edit idea</h2>
       <div class="chips" id="iview" role="group" aria-label="View"></div>
       <div class="panes" id="panes">
         <section class="card" id="p-title"><div class="ch"><h2 class="ct">Video title</h2></div>
-          <input class="cin" id="ititle" maxlength="200" placeholder="Video ka title" aria-label="Video ka title"></section>
-        <section class="card" id="p-idea"><div class="ch"><h2 class="ct">Video kis baare me hai</h2></div>
-          <textarea class="box" id="inotes" placeholder="Video kis baare me hai?" aria-label="Video kis baare me hai"></textarea></section>
+          <input class="cin" id="ititle" maxlength="200" placeholder="Video title" aria-label="Video title"></section>
+        <section class="card" id="p-idea"><div class="ch"><h2 class="ct">About the video</h2></div>
+          <textarea class="box" id="inotes" placeholder="What is this video about? Write the idea, the story and the key points." aria-label="About the video"></textarea></section>
         <section class="card" id="p-thumb"><div class="ch"><h2 class="ct">Thumbnail plan</h2></div>
-          <input class="cin" id="ttext" maxlength="200" placeholder="Thumbnail par kya likhna hai" aria-label="Thumbnail text">
+          <input class="cin" id="ttext" maxlength="200" placeholder="Text to show on the thumbnail" aria-label="Thumbnail text">
           <h2 class="ct" style="margin:14px 0 8px">Ratio</h2>
           <div class="chips" id="iratio" role="group" aria-label="Thumbnail ratio"></div>
-          <div id="tframe"><span id="tph">Reference photo yahan dikhegi</span><img id="timg" alt="Reference photo" hidden></div>
-          <div class="chips" style="margin:0 0 12px"><button type="button" id="timgadd">Reference photo lagao</button><button type="button" id="timgdel" hidden>Photo hatao</button></div>
+          <div id="tframe"><span id="tph">Your reference photo will appear here</span><img id="timg" alt="Reference photo" hidden></div>
+          <div class="chips" style="margin:0 0 12px"><button type="button" id="timgadd">Add reference photo</button><button type="button" id="timgdel" hidden>Remove photo</button></div>
           <input type="file" id="timgfile" accept="image/*" hidden>
           <textarea class="box" id="tnotes" placeholder="Layout, colour, expression, background..." aria-label="Thumbnail notes"></textarea></section>
         <section class="card" id="p-script"><div class="ch"><h2 class="ct">Script</h2><span class="ftot" id="wcount"></span><button type="button" class="ghost" id="tpopen">Teleprompter</button></div>
@@ -369,7 +454,7 @@ h1 span{color:var(--muted);font-weight:500}
     <p class="note" id="cnote" aria-live="polite"></p>
     <section class="card" aria-label="Backup">
       <div class="ch"><h2 class="ct">Backup</h2></div>
-      <p class="bhelp">Apne ideas, thumbnail plans aur scripts ki backup file save karo. Device badalne par Import backup se wapas la sakte ho.</p>
+      <p class="bhelp">Download a backup file of your ideas, rough ideas, thumbnail plans and scripts. On a new device, tap Import backup to restore everything.</p>
       <div class="bk">
         <button type="button" class="ghost" id="cexport">Export backup</button>
         <label class="ghost" for="cimport" role="button" tabindex="0" id="cimportl">Import backup</label>
@@ -380,21 +465,21 @@ h1 span{color:var(--muted);font-weight:500}
   </div>
 
   <div class="tp" id="tp" hidden role="dialog" aria-label="Teleprompter">
-    <div class="tpbar"><button type="button" class="ghost" id="tpclose">&times; Band karo</button><span class="ftot" id="tpinfo"></span></div>
+    <div class="tpbar"><button type="button" class="ghost" id="tpclose">&times; Close</button><span class="ftot" id="tpinfo"></span></div>
     <div class="tpbody" id="tpbody"><div class="tptext" id="tptext"></div></div>
     <div class="tpctl">
-      <button type="button" class="cbtn" id="tpgo">Scroll chalao</button>
-      <button type="button" class="ghost" id="tpstop" disabled>Scroll band</button>
-      <span class="grp">Speed <button type="button" class="ghost" id="tpslow" aria-label="Speed kam">&minus;</button><button type="button" class="ghost" id="tpfast" aria-label="Speed zyada">+</button></span>
-      <span class="grp">Text <button type="button" class="ghost" id="tpsm" aria-label="Text chhota">A&minus;</button><button type="button" class="ghost" id="tplg" aria-label="Text bada">A+</button></span>
+      <button type="button" class="cbtn" id="tpgo">Start scroll</button>
+      <button type="button" class="ghost" id="tpstop" disabled>Stop scroll</button>
+      <span class="grp">Speed <button type="button" class="ghost" id="tpslow" aria-label="Slower">&minus;</button><button type="button" class="ghost" id="tpfast" aria-label="Faster">+</button></span>
+      <span class="grp">Text <button type="button" class="ghost" id="tpsm" aria-label="Smaller text">A&minus;</button><button type="button" class="ghost" id="tplg" aria-label="Bigger text">A+</button></span>
     </div>
   </div>
   <div class="fs" id="fs" hidden role="dialog" aria-label="Full screen timer">
-    <button type="button" class="fsx" id="fsx" aria-label="Full screen band karo">&times;</button>
+    <button type="button" class="fsx" id="fsx" aria-label="Close full screen">&times;</button>
     <div class="fsd" id="fsd" aria-live="off">30:00</div>
     <button type="button" class="fsg" id="fsg">Start</button>
   </div>
-  <p class="foot">Data sirf isi device me hai. Kabhi-kabhi file save karte raho. <b>YOUNG HARSU</b></p>
+  <p class="foot">Your data is saved only on this device. Export a backup once in a while. <b>YOUNG HARSU</b></p>
 </div>
 
 <script>
@@ -546,9 +631,9 @@ h1 span{color:var(--muted);font-weight:500}
     });
     var c = 0, k = on[tk] ? tk : addDays(tk, -1);
     while (on[k]) { c++; k = addDays(k, -1); }
-    $('#scur').textContent = c + ' din';
-    $('#sbest').textContent = best + ' din';
-    $('#smsg').textContent = on[tk] ? 'Aaj ka din gin liya gaya.' : 'Aaj ek task, focus session ya diary entry karo.';
+    $('#scur').textContent = c + (c === 1 ? ' day' : ' days');
+    $('#sbest').textContent = best + (best === 1 ? ' day' : ' days');
+    $('#smsg').textContent = on[tk] ? 'Today is counted. Your streak is on!' : 'To grow your streak, complete a task, run a focus session or write in your journal today.';
   }
   (function () {
     var first = Date.now();
@@ -573,7 +658,7 @@ h1 span{color:var(--muted);font-weight:500}
     h.textContent = d.toLocaleDateString(undefined, { day: 'numeric', month: 'long' }) + ' ';
     var y = document.createElement('span'); y.textContent = d.getFullYear(); h.appendChild(y);
     var rel = $('#rel');
-    var label = viewKey === tk ? 'Today' : viewKey === addDays(tk, 1) ? 'Kal' : viewKey === addDays(tk, -1) ? 'Beeta kal' : '';
+    var label = viewKey === tk ? 'Today' : viewKey === addDays(tk, 1) ? 'Tomorrow' : viewKey === addDays(tk, -1) ? 'Yesterday' : '';
     rel.hidden = !label; rel.textContent = label;
     $('#jt').textContent = 'Journal · ' + d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
   }
@@ -584,7 +669,7 @@ h1 span{color:var(--muted);font-weight:500}
     $('#fill').style.width = p + '%';
     $('#track').setAttribute('aria-valuenow', p);
     $('#count').textContent = n ? dn + ' of ' + n + ' tasks done' : 'No tasks yet';
-    $('#pmsg').textContent = !n ? 'Kal ke tasks yahan add karo.' : dn === n ? 'Sab ho gaya. Ab journal likho.' : (n - dn) + ' baaki hain.';
+    $('#pmsg').textContent = !n ? 'Add your first task below.' : dn === n ? 'All tasks done! Now write in your journal.' : (n - dn === 1 ? '1 task left.' : (n - dn) + ' tasks left.');
     $('#prog').classList.toggle('complete', n > 0 && dn === n);
   }
 
@@ -596,8 +681,8 @@ h1 span{color:var(--muted);font-weight:500}
       var li = document.createElement('li');
       li.className = 'task' + (t.d ? ' done' : '');
       var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = t.d; cb.setAttribute('aria-label', 'Done');
-      var tx = document.createElement('textarea'); tx.rows = 1; tx.className = 'ttext'; tx.value = t.t; tx.maxLength = 500; tx.setAttribute('aria-label', 'Task ka naam');
-      var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.setAttribute('aria-label', 'Task hatao'); del.innerHTML = XSVG;
+      var tx = document.createElement('textarea'); tx.rows = 1; tx.className = 'ttext'; tx.value = t.t; tx.maxLength = 500; tx.setAttribute('aria-label', 'Task name');
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'del'; del.setAttribute('aria-label', 'Delete task'); del.innerHTML = XSVG;
       cb.addEventListener('change', function () { t.d = cb.checked; li.classList.toggle('done', t.d); updateProgress(); touch(); });
       tx.addEventListener('input', function () { t.t = tx.value; fit(tx); touch(); });
       tx.addEventListener('blur', function () {
@@ -647,7 +732,7 @@ h1 span{color:var(--muted);font-weight:500}
   }
 
   function renderAll() {
-    drawDate(); drawStrip(); renderTasks(); updateProgress(); drawScores(); drawMood(); drawFocus();
+    drawDate(); drawStrip(); renderTasks(); updateProgress(); drawScores(); drawMood(); drawFocus(); drawHabits();
     var sv = $('#sat'), uv = $('#unsat'); if (sv.value !== cur.sat) sv.value = cur.sat; if (uv.value !== cur.unsat) uv.value = cur.unsat;
     var j = $('#journal'); if (j.value !== cur.journal) j.value = cur.journal;
   }
@@ -686,10 +771,10 @@ h1 span{color:var(--muted);font-weight:500}
     var have = {};
     cur.tasks.forEach(function (t) { have[t.t.trim().toLowerCase()] = 1; });
     var add = prev.tasks.filter(function (t) { return !t.d && t.t.trim() && !have[t.t.trim().toLowerCase()]; });
-    if (!add.length) { note('Pichle din ka koi baaki task nahi mila.'); return; }
+    if (!add.length) { note('No pending tasks found on the previous day.'); return; }
     add.forEach(function (t) { cur.tasks.push({ id: nid(), t: t.t, d: false }); });
     renderTasks(); updateProgress(); touch();
-    note(add.length + ' task le aaye. Naam badalna ho to us par tap karo.');
+    note(add.length + (add.length === 1 ? ' task' : ' tasks') + ' brought back from the previous day. Tap a task to rename it.');
   });
 
   document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); });
@@ -815,7 +900,7 @@ h1 span{color:var(--muted);font-weight:500}
     var mins = Math.round(T.dur / 60);
     T.running = false; T.left = T.dur; drawTimer();
     beep(); addFocus(T.day, mins);
-    tnote('Session poora hua. ' + mins + ' min focus jud gaya.');
+    tnote('Session complete! ' + mins + ' min added to your focus time.');
   }
   function resetTimer() {
     if (T.running) T.left = Math.max(1, Math.ceil((T.endAt - Date.now()) / 1000));
@@ -880,7 +965,7 @@ h1 span{color:var(--muted);font-weight:500}
   function cnote(m) { $('#cnote').textContent = m; }
   function saveIdeas() {
     try { localStorage.setItem(IK, JSON.stringify(ideas)); cnote(''); return true; }
-    catch (e) { cnote('Save nahi hua: storage bhar gaya hai. Export backup lo aur kuch reference photos hatao.'); return false; }
+    catch (e) { cnote('Could not save: your device storage is full. Export a backup and remove some reference photos.'); return false; }
   }
   function edited() { idea.updated = new Date().toISOString(); saveIdeas(); }
   function chips(sel, list, active, pick) {
@@ -897,14 +982,15 @@ h1 span{color:var(--muted);font-weight:500}
     var shown = ideas.filter(function (i) { return filter === 'Sab' || i.status === filter; })
       .sort(function (a, b) { return b.updated.localeCompare(a.updated); });
     var el = $('#ilist'); el.textContent = '';
-    $('#icount').textContent = shown.length ? shown.length + ' idea' : 'Yahan abhi koi idea nahi.';
+    $('#icount').textContent = shown.length ? shown.length + (shown.length === 1 ? ' idea' : ' ideas') : 'No ideas yet. Tap + New idea to start.';
     shown.forEach(function (i) {
       var b = document.createElement('button'); b.type = 'button';
-      var t = document.createElement('span'); t.textContent = i.title || 'Bina title wala idea';
+      var t = document.createElement('span'); t.textContent = i.title || 'Untitled idea';
       b.appendChild(t);
       b.addEventListener('click', function () { openIdea(i); });
       el.appendChild(b);
     });
+    drawSub();
   }
   function drawStatus() { chips('#istatus', STATS.map(function (x) { return [x, x]; }), idea.status, function (v) { idea.status = v; edited(); drawStatus(); }); }
   function drawView() {
@@ -928,7 +1014,7 @@ h1 span{color:var(--muted);font-weight:500}
   }
   function drawWords() {
     var n = (idea.script.trim().match(/\S+/g) || []).length;
-    $('#wcount').textContent = n + ' words · lagbhag ' + Math.ceil(n / 130) + ' min';
+    $('#wcount').textContent = n + ' words · approx ' + Math.ceil(n / 130) + ' min';
   }
   var FIELDS = [['#ititle', 'title'], ['#inotes', 'notes'], ['#ttext', 'ttext'], ['#tnotes', 'tnotes'], ['#iscript', 'script']];
   function openIdea(i) {
@@ -942,7 +1028,7 @@ h1 span{color:var(--muted);font-weight:500}
   $('#inew').addEventListener('click', function () { var i = normIdea({ updated: new Date().toISOString() }); ideas.push(i); saveIdeas(); openIdea(i); });
   $('#iback').addEventListener('click', drawHome);
   $('#idel').addEventListener('click', function () {
-    if (!confirm('Ye idea, thumbnail plan aur script delete ho jayenge. Pakka?')) return;
+    if (!confirm('Delete this idea, its thumbnail plan and its script? This cannot be undone.')) return;
     ideas = ideas.filter(function (i) { return i !== idea; }); saveIdeas(); drawHome();
   });
   $('#timgadd').addEventListener('click', function () { $('#timgfile').click(); });
@@ -962,13 +1048,13 @@ h1 span{color:var(--muted);font-weight:500}
       if (idea === target) drawImg();
       URL.revokeObjectURL(url);
     };
-    im.onerror = function () { cnote('Ye photo nahi khul paayi.'); URL.revokeObjectURL(url); };
+    im.onerror = function () { cnote('This photo could not be opened. Please try another one.'); URL.revokeObjectURL(url); };
     im.src = url;
   });
   /* merge by id: newer version wins, a different older version is kept as a copy */
   function mergeIdeas(list) {
     var added = 0;
-    var sig = function (i) { return JSON.stringify([i.title.replace(/ \(purani copy\)$/, ''), i.notes, i.ttext, i.tnotes, i.script, i.img]); };
+    var sig = function (i) { return JSON.stringify([i.title.replace(/ \((?:purani|older) copy\)$/, ''), i.notes, i.ttext, i.tnotes, i.script, i.img]); };
     (Array.isArray(list) ? list : []).forEach(function (raw) {
       var inc = normIdea(raw), at = -1;
       ideas.forEach(function (i, n) { if (i.id === inc.id) at = n; });
@@ -977,7 +1063,7 @@ h1 span{color:var(--muted);font-weight:500}
       if (ideas.some(function (i) { return sig(i) === sig(inc); })) return;
       var older = inc;
       if (inc.updated > loc.updated) { ideas[at] = inc; older = loc; }
-      older = normIdea(older); older.id = nid(); older.title = (older.title + ' (purani copy)').slice(0, 200);
+      older = normIdea(older); older.id = nid(); older.title = (older.title + ' (older copy)').slice(0, 200);
       ideas.push(older); added++;
     });
     return added;
@@ -1006,7 +1092,7 @@ h1 span{color:var(--muted);font-weight:500}
     TP.raf = requestAnimationFrame(tpLoop);
   }
   function tpOpen() {
-    $('#tptext').textContent = idea && idea.script.trim() ? idea.script : 'Script abhi khaali hai. Pehle script likho.';
+    $('#tptext').textContent = idea && idea.script.trim() ? idea.script : 'This script is empty. Write a script first, then open the teleprompter.';
     $('#tp').hidden = false; document.body.style.overflow = 'hidden';
     $('#tpbody').scrollTop = 0; tpDraw(); lock();
   }
@@ -1024,12 +1110,12 @@ h1 span{color:var(--muted);font-weight:500}
 
   function cbnote(m) { $('#cbnote').textContent = m; }
   $('#cexport').addEventListener('click', function () {
-    if (!ideas.length) { cbnote('Abhi export karne ke liye koi idea nahi hai.'); return; }
-    var url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'young-harsu-creator', version: 1, ideas: ideas }, null, 1)], { type: 'application/json' }));
+    if (!ideas.length && !rough.length) { cbnote('There are no ideas to export yet.'); return; }
+    var url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'young-harsu-creator', version: 1, ideas: ideas, rough: rough }, null, 1)], { type: 'application/json' }));
     var a = document.createElement('a'); a.href = url; a.download = 'young-harsu-creator-backup-' + todayKey() + '.json';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    cbnote('Backup ban gaya: ' + ideas.length + ' idea. File Downloads mein hogi.');
+    cbnote('Backup ready: ' + ideas.length + ' ideas, ' + rough.length + ' rough ideas. Check your Downloads folder.');
   });
   $('#cimportl').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#cimport').click(); } });
   $('#cimport').addEventListener('change', function (e) {
@@ -1040,14 +1126,351 @@ h1 span{color:var(--muted);font-weight:500}
       var data = null;
       try { data = JSON.parse(rd.result); } catch (err) {}
       input.value = '';
-      if (!data || data.app !== 'young-harsu-creator' || !Array.isArray(data.ideas)) { cbnote('Ye Creator Studio ki backup file nahi hai.'); return; }
-      var old = ideas.slice(), n = mergeIdeas(data.ideas);
-      if (!saveIdeas()) { ideas = old; cbnote('Import nahi hua: storage bhar gaya hai.'); }
-      else cbnote(n ? n + ' idea jude.' : 'Kuch naya nahi mila.');
+      if (!data || data.app !== 'young-harsu-creator' || (!Array.isArray(data.ideas) && !Array.isArray(data.rough))) { cbnote('This does not look like a Creator Studio backup file.'); return; }
+      var old = ideas.slice(), oldR = rough.slice(), n = mergeIdeas(data.ideas), m = mergeRough(data.rough);
+      if (!saveIdeas() || !saveRough()) { ideas = old; rough = oldR; saveIdeas(); saveRough(); cbnote('Import failed: your device storage is full.'); }
+      else cbnote(n || m ? 'Import done: ' + n + ' new ideas, ' + m + ' new rough ideas.' : 'Nothing new found. Everything is already here.');
       drawHome();
     };
     rd.readAsText(f);
   });
+  /* ---------- rough ideas (creator studio): full-screen list ---------- */
+  var RK = 'yh-rough', RPAGE = 50, csub = 'ideas', rQuery = '', rTag = '', rLimit = RPAGE, rEdit = null, rT = null, rLocked = false;
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function normRough(x) {
+    x = x || {};
+    var tags = [];
+    (Array.isArray(x.tags) ? x.tags : []).forEach(function (t) {
+      t = typeof t === 'string' ? t.toLowerCase().replace(/^#/, '').replace(/\s+/g, '').slice(0, 24) : '';
+      if (t && tags.indexOf(t) < 0 && tags.length < 10) tags.push(t);
+    });
+    var now = new Date().toISOString();
+    return {
+      id: typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : nid(),
+      text: typeof x.text === 'string' ? x.text.slice(0, 2000) : '',
+      tags: tags, pin: !!x.pin,
+      created: typeof x.created === 'string' && x.created ? x.created.slice(0, 40) : now,
+      updated: typeof x.updated === 'string' && x.updated ? x.updated.slice(0, 40) : now
+    };
+  }
+  function loadRough() {
+    try { var a = JSON.parse(localStorage.getItem(RK) || '[]'); return Array.isArray(a) ? a.map(normRough).filter(function (r) { return r.text; }) : []; }
+    catch (e) { return []; }
+  }
+  var rough = loadRough();
+  function rnote(m) { var n = $('#rnote'); n.textContent = m; clearTimeout(rT); rT = setTimeout(function () { n.textContent = ''; }, 6000); }
+  function saveRough() {
+    try { localStorage.setItem(RK, JSON.stringify(rough)); return true; }
+    catch (e) { rnote('Could not save: your device storage is full. Export a backup and delete some old ideas.'); return false; }
+  }
+  /* "text #tag #tag2" -> { text, tags } */
+  function parseRough(raw) {
+    var tags = [];
+    var text = String(raw || '').replace(/(^|\s)#([^\s#]{1,24})/g, function (m, sp, t) {
+      t = t.toLowerCase(); if (tags.indexOf(t) < 0 && tags.length < 10) tags.push(t); return sp;
+    });
+    text = text.replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ').trim();
+    return { text: text.slice(0, 2000), tags: tags };
+  }
+  function rMatch(r) {
+    if (rTag && r.tags.indexOf(rTag) < 0) return false;
+    var q = rQuery.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (r.text + ' ' + r.tags.join(' ')).toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w.replace(/^#/, '')) > -1; });
+  }
+  function rBtn(label, cls, fn) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls || 'ghost'; b.textContent = label;
+    b.addEventListener('click', fn); return b;
+  }
+  /* open = full screen list, close = back to Creator Studio (phone back button works too) */
+  function roughOpen() { csub = 'rough'; try { history.pushState({ yhRough: 1 }, ''); } catch (e) {} drawSub(); }
+  function roughHide() { csub = 'ideas'; rEdit = null; drawSub(); }
+  function roughClose() {
+    var st = null; try { st = history.state; } catch (e) {}
+    if (st && st.yhRough) { try { history.back(); return; } catch (e) {} }
+    roughHide();
+  }
+  window.addEventListener('popstate', function () { if (csub === 'rough') roughHide(); });
+  $('#rback').addEventListener('click', roughClose);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && csub === 'rough' && !/^(INPUT|TEXTAREA)$/.test((e.target && e.target.tagName) || '')) roughClose();
+  });
+  function drawSub() {
+    chips('#csub', [['ideas', 'Video ideas · ' + ideas.length], ['rough', 'Rough ideas · ' + rough.length]], 'ideas', function (v) { if (v === 'rough') roughOpen(); else roughHide(); });
+    var open = csub === 'rough';
+    $('#c-rough').hidden = !open;
+    if (open !== rLocked) { rLocked = open; document.body.style.overflow = open ? 'hidden' : ''; }
+    if (open) drawRough();
+  }
+  function drawRough() {
+    var counts = {};
+    rough.forEach(function (r) { r.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    if (rTag && !counts[rTag]) rTag = '';
+    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b); }).slice(0, 30);
+    var tl = $('#rtags'); tl.textContent = '';
+    if (names.length) {
+      [['', 'All']].concat(names.map(function (t) { return [t, '#' + t + ' · ' + counts[t]]; })).forEach(function (c) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = c[1];
+        b.setAttribute('aria-pressed', c[0] === rTag ? 'true' : 'false');
+        b.addEventListener('click', function () { rTag = c[0]; rLimit = RPAGE; drawRough(); });
+        tl.appendChild(b);
+      });
+    }
+    var shown = rough.filter(rMatch).sort(function (a, b) { return (b.pin - a.pin) || b.updated.localeCompare(a.updated); });
+    var filtering = !!(rTag || rQuery.trim());
+    $('#rcount').textContent = rough.length ? (filtering ? shown.length + ' of ' + plural(rough.length, 'idea') : plural(rough.length, 'idea')) : '';
+    var list = $('#rlist'); list.textContent = '';
+    if (!shown.length) {
+      var p = document.createElement('p'); p.className = 'empty';
+      p.textContent = rough.length ? 'No ideas match this search or tag.' : 'No rough ideas yet. Write one above and tap Add. One line is enough.';
+      list.appendChild(p);
+    }
+    shown.slice(0, rLimit).forEach(function (r) {
+      var it = document.createElement('div'); it.className = 'ritem' + (r.pin ? ' pin' : '');
+      var dot = document.createElement('span'); dot.className = 'rdot'; dot.setAttribute('aria-hidden', 'true');
+      var main = document.createElement('div'); main.className = 'rmain';
+      if (rEdit === r.id) {
+        it.classList.add('editing');
+        var ta = document.createElement('textarea'); ta.className = 'box'; ta.maxLength = 2100; ta.setAttribute('aria-label', 'Edit rough idea');
+        ta.value = r.text + (r.tags.length ? ' ' + r.tags.map(function (t) { return '#' + t; }).join(' ') : '');
+        var row = document.createElement('div'); row.className = 'ract';
+        row.appendChild(rBtn('Save', 'ghost prom', function () {
+          var pr = parseRough(ta.value);
+          if (!pr.text) { rnote('An idea cannot be empty. Please write something.'); return; }
+          var old = [r.text, r.tags, r.updated];
+          r.text = pr.text; r.tags = pr.tags; r.updated = new Date().toISOString();
+          if (saveRough()) { rEdit = null; drawSub(); } else { r.text = old[0]; r.tags = old[1]; r.updated = old[2]; }
+        }));
+        row.appendChild(rBtn('Cancel', 'ghost', function () { rEdit = null; drawRough(); }));
+        main.appendChild(ta); main.appendChild(row);
+      } else {
+        var tx = document.createElement('button'); tx.type = 'button'; tx.className = 'rtext'; tx.textContent = r.text;
+        tx.setAttribute('aria-expanded', 'false');
+        tx.addEventListener('click', function () {
+          list.querySelectorAll('.ritem.open').forEach(function (x) {
+            if (x !== it) { x.classList.remove('open'); var t0 = x.querySelector('.rtext'); if (t0) t0.setAttribute('aria-expanded', 'false'); }
+          });
+          var o = it.classList.toggle('open'); tx.setAttribute('aria-expanded', o ? 'true' : 'false');
+        });
+        main.appendChild(tx);
+        if (r.pin || r.tags.length) {
+          var meta = document.createElement('div'); meta.className = 'rmeta';
+          if (r.pin) { var pl = document.createElement('span'); pl.className = 'rpinlab'; pl.textContent = 'Pinned'; meta.appendChild(pl); }
+          r.tags.forEach(function (t) { meta.appendChild(rBtn('#' + t, 'rtag', function () { rTag = t; rLimit = RPAGE; drawRough(); })); });
+          main.appendChild(meta);
+        }
+        var act = document.createElement('div'); act.className = 'ract';
+        act.appendChild(rBtn('Make video idea', 'ghost prom', function () { rPromote(r); }));
+        act.appendChild(rBtn(r.pin ? 'Unpin' : 'Pin', 'ghost', function () { r.pin = !r.pin; r.updated = new Date().toISOString(); if (saveRough()) drawRough(); }));
+        act.appendChild(rBtn('Edit', 'ghost', function () { rEdit = r.id; drawRough(); }));
+        act.appendChild(rBtn('Delete', 'ghost', function () {
+          if (!confirm('Delete this rough idea? This cannot be undone.')) return;
+          rough = rough.filter(function (x) { return x !== r; });
+          if (saveRough()) drawSub();
+        }));
+        main.appendChild(act);
+      }
+      it.appendChild(dot); it.appendChild(main); list.appendChild(it);
+    });
+    $('#rmore').hidden = shown.length <= rLimit;
+  }
+  /* rough idea -> proper video idea; nothing is lost, the full text goes into the idea's notes */
+  function rPromote(r) {
+    var first = r.text.split('\n')[0].trim().slice(0, 200);
+    var notes = r.text + (r.tags.length ? '\n\nTags: ' + r.tags.map(function (t) { return '#' + t; }).join(' ') : '');
+    var i = normIdea({ title: first, notes: notes, updated: new Date().toISOString() });
+    ideas.push(i);
+    if (!saveIdeas()) { ideas.pop(); return; }
+    rough = rough.filter(function (x) { return x !== r; });
+    saveRough();
+    roughHide();
+    try { if (history.state && history.state.yhRough) history.back(); } catch (e) {}
+    openIdea(i);
+  }
+  $('#rform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var inp = $('#rin'), p = parseRough(inp.value);
+    if (!p.text) { rnote('Please write the idea text along with the tag.'); return; }
+    var now = new Date().toISOString();
+    rough.push(normRough({ text: p.text, tags: p.tags, created: now, updated: now }));
+    if (!saveRough()) { rough.pop(); return; }
+    inp.value = ''; rQuery = ''; rTag = ''; rLimit = RPAGE; $('#rsearch').value = '';
+    drawSub(); inp.focus();
+  });
+  $('#rsearch').addEventListener('input', function (e) { rQuery = e.target.value; rLimit = RPAGE; drawRough(); });
+  $('#rmore').addEventListener('click', function () { rLimit += RPAGE; drawRough(); });
+  /* merge: by id, else by identical text; a different older version is kept as a separate item */
+  function mergeRough(list) {
+    var added = 0;
+    (Array.isArray(list) ? list : []).forEach(function (raw) {
+      var inc = normRough(raw); if (!inc.text) return;
+      var same = null;
+      rough.forEach(function (r) { if (r.id === inc.id) same = r; });
+      if (!same) { var tx = inc.text.toLowerCase(); rough.forEach(function (r) { if (!same && r.text.toLowerCase() === tx) same = r; }); }
+      if (!same) { rough.push(inc); added++; return; }
+      inc.tags.forEach(function (t) { if (same.tags.indexOf(t) < 0 && same.tags.length < 10) same.tags.push(t); });
+      if (inc.pin) same.pin = true;
+      if (same.text !== inc.text) {
+        var older = inc;
+        if (inc.updated > same.updated) { older = normRough(same); same.text = inc.text; same.updated = inc.updated; }
+        older.id = nid(); rough.push(older); added++;
+      }
+    });
+    return added;
+  }
+
+  /* ---------- habits (journal): every habit is made by the user ---------- */
+  var HK = 'yh-habits', hEdit = null, hDays = [0, 1, 2, 3, 4, 5, 6], hT = null;
+  var WD = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
+  function normHabit(x) {
+    x = x || {};
+    var days = [];
+    (Array.isArray(x.days) ? x.days : []).forEach(function (n) { n = +n; if (n >= 0 && n <= 6 && n % 1 === 0 && days.indexOf(n) < 0) days.push(n); });
+    if (!days.length) days = [0, 1, 2, 3, 4, 5, 6];
+    var done = [], seen = {};
+    (Array.isArray(x.done) ? x.done : []).forEach(function (k) { if (typeof k === 'string' && DAYRE.test(k) && !seen[k]) { seen[k] = 1; done.push(k); } });
+    return {
+      id: typeof x.id === 'string' && x.id ? x.id.slice(0, 40) : nid(),
+      name: typeof x.name === 'string' ? x.name.replace(/\s+/g, ' ').trim().slice(0, 80) : '',
+      days: days.sort(), done: done.sort(),
+      created: typeof x.created === 'string' && DAYRE.test(x.created) ? x.created : todayKey(),
+      updated: typeof x.updated === 'string' ? x.updated.slice(0, 40) : ''
+    };
+  }
+  function loadHabits() {
+    try { var a = JSON.parse(localStorage.getItem(HK) || '[]'); return Array.isArray(a) ? a.map(normHabit).filter(function (h) { return h.name; }).slice(0, 100) : []; }
+    catch (e) { return []; }
+  }
+  var habits = loadHabits();
+  function hnote(m) { var n = $('#hnote'); n.textContent = m; clearTimeout(hT); hT = setTimeout(function () { n.textContent = ''; }, 6000); }
+  function saveHabits() {
+    try { localStorage.setItem(HK, JSON.stringify(habits)); return true; }
+    catch (e) { hnote('Could not save: your device storage is full. Please export a backup first.'); return false; }
+  }
+  function hSched(h, k) { return h.days.indexOf(parseKey(k).getDay()) > -1; }
+  /* streak counts only the days the habit is planned for; today stays open until you tick it */
+  function hStreak(h) {
+    var set = {}; h.done.forEach(function (k) { set[k] = 1; });
+    var k = todayKey(), n = 0, guard = 0, floor = h.done.length ? h.done[0] : k;
+    if (hSched(h, k) && !set[k]) k = addDays(k, -1);
+    while (k >= floor && guard++ < 4000) {
+      if (hSched(h, k)) { if (set[k]) n++; else break; }
+      k = addDays(k, -1);
+    }
+    return n;
+  }
+  function hBest(h) {
+    if (!h.done.length) return 0;
+    var set = {}; h.done.forEach(function (k) { set[k] = 1; });
+    var k = h.done[0], tk = todayKey(), run = 0, best = 0, guard = 0;
+    while (k <= tk && guard++ < 4000) {
+      if (hSched(h, k)) { if (set[k]) { run++; if (run > best) best = run; } else run = 0; }
+      k = addDays(k, 1);
+    }
+    return best;
+  }
+  function hToggle(h) {
+    if (viewKey > todayKey()) return;
+    var i = h.done.indexOf(viewKey);
+    if (i > -1) h.done.splice(i, 1); else { h.done.push(viewKey); h.done.sort(); }
+    h.updated = new Date().toISOString();
+    saveHabits(); drawHabits();
+  }
+  function hDaysText(h) { return h.days.length === 7 ? 'Every day' : WD.filter(function (w) { return h.days.indexOf(w[0]) > -1; }).map(function (w) { return w[1]; }).join(' '); }
+  function drawHabits() {
+    var list = $('#hlist'); list.textContent = '';
+    var future = viewKey > todayKey(), sched = 0, done = 0;
+    habits.forEach(function (h) {
+      var on = hSched(h, viewKey), isDone = h.done.indexOf(viewKey) > -1;
+      if (on) { sched++; if (isDone) done++; }
+      var li = document.createElement('li'); li.className = 'hrow' + (isDone ? ' done' : '') + (on ? '' : ' off');
+      var t = document.createElement('button'); t.type = 'button'; t.className = 'htick';
+      t.setAttribute('aria-pressed', isDone ? 'true' : 'false'); t.setAttribute('aria-label', h.name);
+      t.disabled = !on || future;
+      t.addEventListener('click', function () { hToggle(h); });
+      var nm = document.createElement('div'); nm.className = 'hname'; nm.textContent = h.name;
+      var s = hStreak(h), b = hBest(h), meta = document.createElement('span'); meta.className = 'hmeta';
+      meta.textContent = '🔥 ' + (s === 1 ? '1 day' : s + ' days') + (b > s ? ' · Best ' + b : '') + ' · ' + hDaysText(h) + (on ? '' : ' · Off today');
+      nm.appendChild(meta);
+      var ed = document.createElement('button'); ed.type = 'button'; ed.className = 'ghost'; ed.textContent = 'Edit';
+      ed.addEventListener('click', function () { hOpen(h.id); });
+      li.appendChild(t); li.appendChild(nm); li.appendChild(ed); list.appendChild(li);
+    });
+    $('#hempty').hidden = habits.length > 0;
+    $('#hsum').textContent = sched ? done + '/' + sched + (viewKey === todayKey() ? ' today' : '') : '';
+  }
+  function drawHDays() {
+    var el = $('#hdays'); el.textContent = '';
+    var all = document.createElement('button'); all.type = 'button'; all.textContent = 'Every day';
+    all.setAttribute('aria-pressed', hDays.length === 7 ? 'true' : 'false');
+    all.addEventListener('click', function () { hDays = [0, 1, 2, 3, 4, 5, 6]; drawHDays(); });
+    el.appendChild(all);
+    WD.forEach(function (w) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = w[1];
+      b.setAttribute('aria-pressed', hDays.indexOf(w[0]) > -1 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        var at = hDays.indexOf(w[0]);
+        if (at > -1) hDays.splice(at, 1); else hDays.push(w[0]);
+        drawHDays();
+      });
+      el.appendChild(b);
+    });
+  }
+  function hOpen(id) {
+    hEdit = id; var h = null;
+    habits.forEach(function (x) { if (x.id === id) h = x; });
+    $('#hname').value = h ? h.name : '';
+    hDays = h ? h.days.slice() : [0, 1, 2, 3, 4, 5, 6];
+    $('#hdel').hidden = !h; $('#hform').hidden = false;
+    drawHDays(); $('#hname').focus();
+  }
+  function hClose() { hEdit = null; $('#hform').hidden = true; }
+  $('#hadd').addEventListener('click', function () { hOpen('new'); });
+  $('#hcancel').addEventListener('click', hClose);
+  $('#hform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#hname').value.replace(/\s+/g, ' ').trim();
+    if (!name) { hnote('Please enter a habit name.'); return; }
+    if (!hDays.length) { hnote('Please select at least one day.'); return; }
+    if (hEdit === 'new') {
+      habits.push(normHabit({ name: name, days: hDays, created: todayKey(), updated: new Date().toISOString() }));
+    } else {
+      var h = null; habits.forEach(function (x) { if (x.id === hEdit) h = x; });
+      if (!h) { hClose(); return; }
+      h.name = name.slice(0, 80); h.days = hDays.slice().sort(); h.updated = new Date().toISOString();
+    }
+    if (saveHabits()) { hClose(); drawHabits(); }
+  });
+  $('#hdel').addEventListener('click', function () {
+    if (!confirm('Delete this habit and all its ticks? This cannot be undone.')) return;
+    habits = habits.filter(function (x) { return x.id !== hEdit; });
+    if (saveHabits()) { hClose(); drawHabits(); }
+  });
+  /* merge: by id, else by same name; tick days are joined, nothing is removed */
+  function mergeHabits(list) {
+    var res = { added: 0, ticks: 0 };
+    (Array.isArray(list) ? list : []).forEach(function (raw) {
+      var inc = normHabit(raw); if (!inc.name) return;
+      var same = null;
+      habits.forEach(function (h) { if (h.id === inc.id) same = h; });
+      if (!same) { var nm = inc.name.toLowerCase(); habits.forEach(function (h) { if (!same && h.name.toLowerCase() === nm) same = h; }); }
+      if (!same) { habits.push(inc); res.added++; return; }
+      var have = {}; same.done.forEach(function (k) { have[k] = 1; });
+      inc.done.forEach(function (k) { if (!have[k]) { same.done.push(k); res.ticks++; } });
+      same.done.sort();
+      if (inc.created < same.created) same.created = inc.created;
+    });
+    saveHabits();
+    return res;
+  }
+  /* "NEW" label that goes away by itself after a week */
+  [['yh-new-habits', '#hnew'], ['yh-new-rough', '#rnew']].forEach(function (p) {
+    var first = Date.now();
+    try { first = +localStorage.getItem(p[0]) || first; localStorage.setItem(p[0], String(first)); } catch (e) {}
+    $(p[1]).hidden = Date.now() - first >= 7 * 86400000;
+  });
+
   drawHome();
 
   function collectAll() {
@@ -1065,7 +1488,7 @@ h1 span{color:var(--muted);font-weight:500}
   }
 
   function downloadBackup(days, prefix) {
-    var payload = { app: 'young-harsu-journal', version: 1, exported: new Date().toISOString(), days: days };
+    var payload = { app: 'young-harsu-journal', version: 1, exported: new Date().toISOString(), days: days, habits: habits };
     var blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
@@ -1078,7 +1501,7 @@ h1 span{color:var(--muted);font-weight:500}
     if (!a) return b; if (!b) return a;
     if (a === b || a.indexOf(b) !== -1) return a;
     if (b.indexOf(a) !== -1) return b;
-    return a + '\n\n--- (backup se) ---\n' + b;
+    return a + '\n\n--- (from backup) ---\n' + b;
   }
 
   /* merge two days: the newer one is the base, nothing from the other is lost */
@@ -1108,9 +1531,9 @@ h1 span{color:var(--muted);font-weight:500}
   $('#bexport').addEventListener('click', function () {
     flush();
     var days = collectAll(), n = Object.keys(days).length;
-    if (!n) { bnote('Abhi export karne ke liye koi data nahi hai.'); return; }
+    if (!n && !habits.length) { bnote('There is no data to export yet.'); return; }
     downloadBackup(days, 'young-harsu-backup');
-    bnote('Backup ban gaya: ' + n + ' din ka data. File Downloads mein hogi.');
+    bnote('Backup ready: ' + n + ' days of data' + (habits.length ? ', ' + habits.length + ' habits' : '') + '. Check your Downloads folder.');
   });
 
   $('#bimportl').addEventListener('keydown', function (e) {
@@ -1120,20 +1543,21 @@ h1 span{color:var(--muted);font-weight:500}
   $('#bimport').addEventListener('change', function (e) {
     var input = e.target, f = input.files && input.files[0];
     if (!f) return;
-    if (f.size > 20 * 1024 * 1024) { bnote('File bahut badi hai.'); input.value = ''; return; }
+    if (f.size > 20 * 1024 * 1024) { bnote('This file is too large (limit 20 MB).'); input.value = ''; return; }
     var rd = new FileReader();
-    rd.onerror = function () { bnote('File padh nahi paye.'); input.value = ''; };
+    rd.onerror = function () { bnote('Could not read this file.'); input.value = ''; };
     rd.onload = function () {
       var data;
-      try { data = JSON.parse(rd.result); } catch (err) { bnote('Ye sahi backup file nahi hai.'); input.value = ''; return; }
-      if (!data || data.app !== 'young-harsu-journal' || !data.days || typeof data.days !== 'object') {
-        bnote('Ye Young Harsu Journal ki backup file nahi lag rahi.'); input.value = ''; return;
+      try { data = JSON.parse(rd.result); } catch (err) { bnote('This is not a valid backup file.'); input.value = ''; return; }
+      if (!data || data.app !== 'young-harsu-journal' || ((!data.days || typeof data.days !== 'object') && !Array.isArray(data.habits))) {
+        bnote('This does not look like a Journal backup file. If it is a Creator Studio backup, import it in the Creator Studio tab.'); input.value = ''; return;
       }
       flush();
-      var keys = Object.keys(data.days).filter(function (k) { return DAYRE.test(k); });
-      if (!keys.length) { bnote('Is file mein koi din ka data nahi mila.'); input.value = ''; return; }
-      var before = collectAll();
-      if (Object.keys(before).length) downloadBackup(before, 'young-harsu-safety-backup');
+      var keys = data.days && typeof data.days === 'object' ? Object.keys(data.days).filter(function (k) { return DAYRE.test(k); }) : [];
+      var inHabits = Array.isArray(data.habits) ? data.habits : [];
+      if (!keys.length && !inHabits.length) { bnote('No data found in this file.'); input.value = ''; return; }
+      var before = collectAll(), hadData = Object.keys(before).length || habits.length;
+      if (hadData) downloadBackup(before, 'young-harsu-safety-backup');
       var newDays = 0, mergedDays = 0, addedTasks = 0;
       keys.forEach(function (k) {
         var inc = norm(data.days[k]);
@@ -1151,11 +1575,12 @@ h1 span{color:var(--muted);font-weight:500}
         lsSet(k, out);
         pushDb(k, JSON.parse(JSON.stringify(out)));
       });
+      var hm = mergeHabits(inHabits);
       cur = norm(lsGet(viewKey));
       renderAll();
       input.value = '';
-      if (!newDays && !mergedDays) bnote('Kuch naya nahi mila, sab pehle se app mein tha.');
-      else bnote('Import ho gaya: ' + newDays + ' naye din, ' + mergedDays + ' din merge hue' + (addedTasks ? ', ' + addedTasks + ' naye task jude.' : '.') + (Object.keys(before).length ? ' Safety backup bhi download hui.' : ''));
+      if (!newDays && !mergedDays && !hm.added && !hm.ticks) bnote('Nothing new found. Everything is already in the app.');
+      else bnote('Import done: ' + newDays + ' new days, ' + mergedDays + ' days merged' + (addedTasks ? ', ' + addedTasks + ' new tasks' : '') + (hm.added || hm.ticks ? ', ' + hm.added + ' new habits, ' + hm.ticks + ' habit ticks' : '') + '.' + (hadData ? ' A safety backup of your current data was also downloaded.' : ''));
     };
     rd.readAsText(f);
   });
